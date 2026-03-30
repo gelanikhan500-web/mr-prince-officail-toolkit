@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Prince Pro Store - User Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --prime-red: #e31b23;
+            --prime-blue: #0a2b5e;
+            --prime-red-light: #ff4d55;
+            --prime-blue-light: #1e4a8a;
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --light-bg: #f8fafc;
+            --card-white: #ffffff;
+            --premium-gold: #ffd700;
+            --premium-gold-dark: #b8860b;
+            --premium-orange: #ff8c00;
+            --premium-orange-light: #ffa500;
+            --premium-orange-dark: #ff6b00;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef9f5 0%, #f0f2fa 100%);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: #e2e8f0;
+        }
+
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: radial-gradient(circle at 20% 30%, #fff5ed, #eef2ff);
+        }
+
+        body.dark-mode .login-wrapper {
+            background: radial-gradient(circle at 20% 30%, #0f172a, #0a0f1c);
+        }
+
+        .login-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+            padding: 2rem 2rem 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(227,27,35,0.3);
+            transition: 0.3s;
+        }
+
+        body.dark-mode .login-card {
+            background: var(--dark-surface);
+            border-color: rgba(227,27,35,0.5);
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--prime-red), var(--prime-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .site-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: var(--prime-blue);
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        body.dark-mode .input-group label {
+            color: #facc15;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+        }
+
+        body.dark-mode .input-group input {
+            background: #0f172a;
+            border-color: #334155;
+            color: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--prime-red);
+            box-shadow: 0 0 0 3px rgba(227,27,35,0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(95deg, var(--prime-red), #b01018);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.85rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            box-shadow: 0 5px 12px rgba(227,27,35,0.3);
+            transition: 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .access-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #25d366, #128C7E);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.85rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin: 0.8rem 0;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .access-btn:hover {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .admin-whatsapp {
+            background: #25d36615;
+            margin: 1.2rem 0;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            border: 1px solid #25d36660;
+        }
+
+        .admin-whatsapp a {
+            text-decoration: none;
+            font-weight: 700;
+            color: #075e54;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .premium-note {
+            background: #fff1f0;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            color: var(--prime-red);
+            font-weight: 600;
+            margin: 0.8rem 0;
+        }
+
+        body.dark-mode .premium-note {
+            background: #2d1a1a;
+            color: #ff7b7b;
+        }
+
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0 0;
+            justify-content: center;
+        }
+
+        .pkg-card {
+            flex: 1;
+            min-width: 130px;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transition: 0.2s;
+            border-top: 5px solid var(--prime-red);
+            border-bottom: 2px solid var(--prime-blue);
+            text-align: center;
+        }
+
+        body.dark-mode .pkg-card {
+            background: var(--dark-surface);
+            border-bottom-color: #facc15;
+        }
+
+        .pkg-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--prime-blue);
+        }
+
+        body.dark-mode .pkg-price {
+            color: #facc15;
+        }
+
+        .pkg-desc {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 8px 0;
+            color: #334155;
+        }
+
+        body.dark-mode .pkg-desc {
+            color: #cbd5e1;
+        }
+
+        .buy-btn {
+            background: var(--prime-red);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 90%;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: var(--prime-blue);
+            transform: scale(0.96);
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: none;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .dash-header {
+            background: var(--dark-surface);
+        }
+
+        .dash-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .search-area {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.3rem 1rem;
+            border-radius: 3rem;
+        }
+
+        body.dark-mode .search-area {
+            background: #0f172a;
+        }
+
+        .search-area input {
+            padding: 0.6rem 1rem;
+            border: none;
+            background: transparent;
+            width: 220px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        body.dark-mode .search-area input {
+            color: white;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(135deg, var(--prime-blue), #1e3a8a);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .logout-btn {
+            background: var(--prime-red);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .section-header {
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 3px solid var(--prime-red);
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Premium Card with Golden Side Border and Orange Interior */
+        .premium-card {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            cursor: pointer;
+        }
+
+        body.dark-mode .premium-card {
+            background: linear-gradient(135deg, #3a2a1a 0%, #5a3a2a 100%);
+        }
+
+        /* Golden Side Border Effect */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, #ffb347, #ff8c00, #ffd700);
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Additional Golden Glow on Hover */
+        .premium-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at left, rgba(255, 215, 0, 0.2), transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .premium-card:hover::after {
+            opacity: 1;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(255, 140, 0, 0.35);
+        }
+
+        /* Animated Golden Top Border */
+        .premium-card .gold-top {
+            position: absolute;
+            top: 0;
+            left: 8px;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffb347, #ff8c00, #ffd700);
+            background-size: 200% 100%;
+            animation: goldShine 2s ease infinite;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #2d1f00;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 3;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .card-icon {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.2));
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        body.dark-mode .card-icon {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.1));
+        }
+
+        .card-icon img {
+            width: 90px;
+            height: 90px;
+            border-radius: 25px;
+            object-fit: cover;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            border: 3px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+
+        .premium-card:hover .card-icon img {
+            transform: scale(1.05) rotate(3deg);
+            border-color: #ffa500;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+        }
+
+        body.dark-mode .card-content {
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        .card-content h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff8c00, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: #4a3a2a;
+            margin-bottom: 1.3rem;
+            line-height: 1.5;
+            min-height: 65px;
+            font-weight: 500;
+        }
+
+        body.dark-mode .card-description {
+            color: #fdebb3;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(95deg, #ff8c00, #ff6b00);
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.4);
+        }
+
+        .card-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(95deg, #ffa500, #ff8c00);
+            box-shadow: 0 6px 18px rgba(255, 107, 0, 0.6);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #fff5e6, #ffe4cc);
+            border-radius: 2rem;
+            color: #b85c1a;
+            border: 2px solid #ffd700;
+        }
+
+        body.dark-mode .empty-state {
+            background: linear-gradient(135deg, #2a241a, #3a2e1a);
+            color: #ffb347;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ff8c00;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1rem;
+            color: #b85c1a;
+            font-weight: 600;
+            border-top: 2px solid #ffd700;
+        }
+
+        body.dark-mode .footer-note {
+            color: #ffb347;
+            border-top-color: #b8860b;
+        }
+
+        @media (max-width: 768px) {
+            .premium-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .packages {
+                flex-direction: column;
+            }
+            .dash-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .search-area {
+                width: 100%;
+            }
+            .search-area input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginSection" class="login-wrapper">
+    <div class="login-card">
+        <div class="logo-circle">
+            <img src="https://i.ibb.co/xKxNmqWQ/IMG-20260330-WA0104.jpg" alt="Prince Pro Store Logo">
+        </div>
+        <div class="site-name">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</div>
+        
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter your username">
+        </div>
+        <div class="input-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+        <button class="btn-login" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+        
+        <button class="access-btn" onclick="openAccessWhatsApp()">
+            <i class="fas fa-key"></i> Need Access? Contact Admin
+        </button>
+        
+        <div class="admin-whatsapp">
+            <a href="https://wa.me/923302343467?text=Hello%20I%20need%20access%20to%20Prince%20Pro%20Store%20premium%20plan" target="_blank">
+                <i class="fab fa-whatsapp"></i> I need for access in your website please give me in premium plan
+            </a>
+        </div>
+        
+        <div class="premium-note">
+            <i class="fas fa-crown"></i> Get Premium Access — Contact Admin on WhatsApp
+        </div>
+        
+        <div class="packages">
+            <div class="pkg-card">
+                <div class="pkg-price">300₨</div>
+                <div class="pkg-desc">1 Month Access</div>
+                <button class="buy-btn" onclick="contactForPackage('300rs - 1 Month Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+            </div>
+            <div class="pkg-card">
+                <div class="pkg-price">500₨</div>
+                <div class="pkg-desc">5 Month Access</div>
+                <button class="buy-btn" onclick="contactForPackage('500rs - 5 Month Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+            </div>
+            <div class="pkg-card">
+                <div class="pkg-price">800₨</div>
+                <div class="pkg-desc">1 Year Access</div>
+                <button class="buy-btn" onclick="contactForPackage('800rs - 1 Year Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+            </div>
+            <div class="pkg-card">
+                <div class="pkg-price">1200₨</div>
+                <div class="pkg-desc">Lifetime Access</div>
+                <button class="buy-btn" onclick="contactForPackage('1200rs - Lifetime Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="dashboardSection" class="dashboard-container">
+    <div class="dash-header">
+        <div class="dash-title">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</div>
+        <div class="search-area">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search tools..." onkeyup="filterItems()">
+        </div>
+        <button class="theme-toggle" onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Dark/Light</button>
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+    
+    <!-- Tools Section Only - Source Codes Removed -->
+    <div class="section-header">
+        <h2><i class="fas fa-wrench" style="color: var(--prime-red);"></i> Tools</h2>
+    </div>
+    <div id="toolsGrid" class="premium-grid"></div>
+    
+    <div class="footer-note">
+        <i class="fas fa-crown"></i> Provider: Mr Haro Team 2025 | Premium Toolkit
+    </div>
+</div>
+
+<script>
+    // ==================== DATA STRUCTURES (Matching Admin Panel) ====================
+    let originalUsers = JSON.parse(localStorage.getItem('pro_original_users')) || [];
+    let originalTools = JSON.parse(localStorage.getItem('pro_original_tools')) || [];
+    let subAdminData = JSON.parse(localStorage.getItem('pro_subadmin_data')) || {};
+    
+    let currentUser = null;
+    
+    function getUserData(username, password) {
+        const originalUser = originalUsers.find(u => u.username === username && u.password === password);
+        if (originalUser) {
+            return {
+                type: 'original',
+                tools: originalTools
+            };
+        }
+        
+        for (const [adminKey, adminData] of Object.entries(subAdminData)) {
+            const user = adminData.users?.find(u => u.username === username && u.password === password);
+            if (user) {
+                return {
+                    type: 'sub',
+                    tools: adminData.tools || [],
+                    adminKey: adminKey
+                };
+            }
+        }
+        
+        return null;
+    }
+    
+    function handleLogin() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        
+        const userData = getUserData(username, password);
+        
+        if (userData) {
+            currentUser = {
+                username: username,
+                password: password,
+                type: userData.type,
+                adminKey: userData.adminKey,
+                tools: userData.tools
+            };
+            localStorage.setItem('pro_current_user', JSON.stringify({
+                username: username,
+                password: password,
+                type: userData.type,
+                adminKey: userData.adminKey
+            }));
+            showDashboard();
+        } else {
+            alert('❌ Invalid username or password! Contact admin on WhatsApp for premium access.');
+        }
+    }
+    
+    function openAccessWhatsApp() {
+        const message = "Hello Admin, I need access to Prince Pro Store. Please give me premium plan access.";
+        window.open(`https://wa.me/923302343467?text=${encodeURIComponent(message)}`, '_blank');
+    }
+    
+    function loadCurrentUserData() {
+        if (!currentUser) return false;
+        
+        if (currentUser.type === 'original') {
+            currentUser.tools = JSON.parse(localStorage.getItem('pro_original_tools')) || [];
+        } else {
+            const adminData = JSON.parse(localStorage.getItem('pro_subadmin_data')) || {};
+            const data = adminData[currentUser.adminKey] || { users: [], tools: [], codes: [] };
+            currentUser.tools = data.tools || [];
+        }
+        return true;
+    }
+    
+    function showDashboard() {
+        loadCurrentUserData();
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        renderTools();
+        applyDarkModeFromStorage();
+    }
+    
+    function renderTools() {
+        const toolsContainer = document.getElementById('toolsGrid');
+        
+        toolsContainer.innerHTML = '';
+        if (!currentUser.tools || currentUser.tools.length === 0) {
+            toolsContainer.innerHTML = `<div class="empty-state"><i class="fas fa-tools"></i><p style="margin-top: 1rem;">No tools available from your admin. Contact your admin to add tools.</p></div>`;
+        } else {
+            currentUser.tools.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'premium-card';
+                card.setAttribute('data-name', tool.name.toLowerCase());
+                card.innerHTML = `
+                    <div class="gold-top"></div>
+                    <div class="card-badge"><i class="fas fa-star"></i> Premium Tool</div>
+                    <div class="card-icon">
+                        <img src="${tool.iconData}" alt="${escapeHtml(tool.name)}" onerror="this.src='https://via.placeholder.com/90?text=Tool'">
+                    </div>
+                    <div class="card-content">
+                        <h3>${escapeHtml(tool.name)}</h3>
+                        <p class="card-description">${escapeHtml(tool.description || 'Professional toolkit for advanced users')}</p>
+                        <a href="${tool.link}" target="_blank" class="card-btn"><i class="fas fa-external-link-alt"></i> Launch Tool</a>
+                    </div>
+                `;
+                toolsContainer.appendChild(card);
+            });
+        }
+    }
+    
+    function filterItems() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const toolCards = document.querySelectorAll('#toolsGrid .premium-card');
+        
+        toolCards.forEach(card => {
+            const name = card.getAttribute('data-name');
+            if (name && name.includes(searchTerm)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+    
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('pro_dark_mode', isDark);
+    }
+    
+    function applyDarkModeFromStorage() {
+        const darkPref = localStorage.getItem('pro_dark_mode') === 'true';
+        if (darkPref) {
+            document.body.classList.add('dark-mode');
+        } else {
+            document.body.classList.remove('dark-mode');
+        }
+    }
+    
+    function logout() {
+        localStorage.removeItem('pro_current_user');
+        currentUser = null;
+        document.getElementById('loginSection').style.display = 'flex';
+        document.getElementById('dashboardSection').style.display = 'none';
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+    }
+    
+    function contactForPackage(packageName) {
+        const message = `Hello Admin, I am interested in ${packageName} for Prince Pro Store. Please give me access.`;
+        window.open(`https://wa.me/923302343467?text=${encodeURIComponent(message)}`, '_blank');
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    window.onload = () => {
+        const savedUser = localStorage.getItem('pro_current_user');
+        if (savedUser) {
+            try {
+                const userData = JSON.parse(savedUser);
+                const verified = getUserData(userData.username, userData.password);
+                if (verified) {
+                    currentUser = {
+                        username: userData.username,
+                        password: userData.password,
+                        type: userData.type,
+                        adminKey: userData.adminKey,
+                        tools: verified.tools
+                    };
+                    showDashboard();
+                } else {
+                    localStorage.removeItem('pro_current_user');
+                }
+            } catch(e) { console.log(e); }
+        }
+        applyDarkModeFromStorage();
+    };
+    
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'pro_original_tools' || e.key === 'pro_subadmin_data' || e.key === 'pro_original_users') {
+            if (currentUser && document.getElementById('dashboardSection').style.display === 'block') {
+                const verified = getUserData(currentUser.username, currentUser.password);
+                if (verified) {
+                    currentUser.tools = verified.tools;
+                    renderTools();
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
